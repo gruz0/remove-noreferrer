@@ -9,7 +9,8 @@ export NC='\033[0m'
 BANNER="[${WP_VERSION}][debug.log]"
 DEBUG_LOG="debug.log"
 
-curl -O $WP_HOST/wp-content/debug.log --silent > /dev/null
+# WordPress itself logs the HTTP_HOST warning when WP-CLI runs without a web request.
+curl $WP_HOST/wp-content/debug.log --silent | { grep -v 'Undefined array key "HTTP_HOST" in /var/www/html/wp-includes/functions.php' || true; } > "$DEBUG_LOG"
 
 FILESIZE=$(wc -c < "$DEBUG_LOG")
 

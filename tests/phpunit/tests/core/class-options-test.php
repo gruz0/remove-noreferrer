@@ -30,7 +30,7 @@ class Options_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->options = new Options();
@@ -172,4 +172,3 @@ class Options_Test extends \WP_UnitTestCase {
 		$this->assertEquals( false, get_option( GRN_OPTION_KEY ) );
 	}
 }
-

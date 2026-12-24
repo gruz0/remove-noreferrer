@@ -20,7 +20,7 @@ if ! $PLUGIN_IS_ACTIVE; then
 	exit 1
 fi
 
-docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{}' --format=json --allow-root > /dev/null
+docker compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{}' --format=json --allow-root > /dev/null
 
 if curl -XGET $WP_HOST --silent | grep "Warning" > /dev/null; then
 	echo -e "${BANNER}:    ${red}Some warnings found${NC}"

@@ -20,12 +20,12 @@ if ! $PLUGIN_IS_ACTIVE; then
 	exit 1
 fi
 
-docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"remove_settings_on_uninstall":"1"}' --format=json --allow-root > /dev/null
+docker compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"remove_settings_on_uninstall":"1"}' --format=json --allow-root > /dev/null
 
 $DEACTIVATE_PLUGIN > /dev/null
 $UNINSTALL_PLUGIN > /dev/null
 
-docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option list --search="remove_noreferrer" --allow-root | grep remove_noreferrer > /dev/null
+docker compose $COMPOSER_ARGS exec $TTY wordpress wp option list --search="remove_noreferrer" --allow-root | grep remove_noreferrer > /dev/null
 
 if [ "$?" != "1" ]; then
 	echo -e "${BANNER}:    ${red}Option remove_noreferrer must be deleted${NC}"

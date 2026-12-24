@@ -53,7 +53,7 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$options                    = new \Remove_Noreferrer\Core\Options();
@@ -71,7 +71,7 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function tearDown() {
+	public function tearDown(): void {
 		parent::tearDown();
 
 		unset( $GLOBALS['screen'] );
@@ -443,4 +443,3 @@ class Plugin_Test extends \WP_UnitTestCase {
 		$this->assertEquals( 'content', $result );
 	}
 }
-

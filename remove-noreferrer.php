@@ -3,8 +3,8 @@
  * Remove Noreferrer
  *
  * @package           Remove_Noreferrer
- * @author            Alexander Kadyrov <alexander@kadyrov.dev>
- * @copyright         2019-2021 Alexander Kadyrov
+ * @author            Alex Kadyrov <hi@alexkadyrov.com>
+ * @copyright         2019-2026 Alex Kadyrov
  * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
@@ -12,11 +12,11 @@
  * Plugin URI:        https://wordpress.org/plugins/remove-noreferrer/
  * Github URI:        https://github.com/gruz0/remove-noreferrer
  * Description:       Removes rel="noreferrer" attribute from links on your website on-the-fly
- * Version:           2.0.0
- * Requires at least: 5.1
- * Requires PHP:      5.6
- * Author:            Alexander Kadyrov
- * Author URI:        https://kadyrov.dev/
+ * Version:           2.1.0
+ * Requires at least: 6.2
+ * Requires PHP:      7.4
+ * Author:            Alex Kadyrov
+ * Author URI:        https://alexkadyrov.com
  * Text Domain:       remove-noreferrer
  * License:           GPLv2 or later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -35,7 +35,7 @@ require_once plugin_dir_path( __FILE__ ) . '/inc/autoloader.php';
  *
  * @since 2.0.0
  */
-define( 'GRN_VERSION', '2.0.0' );
+define( 'GRN_VERSION', '2.1.0' );
 
 /**
  * Plugin's option key
@@ -86,4 +86,3 @@ function run_plugin() {
 
 	$plugin->run();
 }
-

@@ -25,7 +25,7 @@ if ! $PLUGIN_IS_ACTIVE; then
 	exit 1
 fi
 
-docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"where_should_the_plugin_work":["posts_page"]}' --format=json --allow-root > /dev/null
+docker compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"where_should_the_plugin_work":["posts_page"]}' --format=json --allow-root > /dev/null
 
 if curl -XGET $WP_HOST --silent | grep post_link | grep noreferrer > /dev/null; then
 	echo -e "${BANNER}:           ${red}Noreferrer must not be exist${NC}"

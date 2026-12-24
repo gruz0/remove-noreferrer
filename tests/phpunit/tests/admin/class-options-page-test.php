@@ -42,7 +42,7 @@ class Options_Page_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->options = array(
@@ -90,15 +90,15 @@ class Options_Page_Test extends \WP_UnitTestCase {
 
 		// General.
 		$this->assertEquals( __( 'General' ), $nodes[0]->textContent );
-		$this->assertContains( '/wp-admin/options-general.php?page=remove_noreferrer&tab=general', $nodes[0]->attributes[1]->textContent );
+		$this->assertStringContainsString( '/wp-admin/options-general.php?page=remove_noreferrer&tab=general', $nodes[0]->attributes[1]->textContent );
 
 		// Additional settings.
 		$this->assertEquals( __( 'Additional settings' ), $nodes[1]->textContent );
-		$this->assertContains( '/wp-admin/options-general.php?page=remove_noreferrer&tab=additional-settings', $nodes[1]->attributes[1]->textContent );
+		$this->assertStringContainsString( '/wp-admin/options-general.php?page=remove_noreferrer&tab=additional-settings', $nodes[1]->attributes[1]->textContent );
 
 		// Support.
 		$this->assertEquals( __( 'Support' ), $nodes[2]->textContent );
-		$this->assertContains( '/wp-admin/options-general.php?page=remove_noreferrer&tab=support', $nodes[2]->attributes[1]->textContent );
+		$this->assertStringContainsString( '/wp-admin/options-general.php?page=remove_noreferrer&tab=support', $nodes[2]->attributes[1]->textContent );
 
 		libxml_use_internal_errors( $internal_errors );
 	}
@@ -221,7 +221,7 @@ class Options_Page_Test extends \WP_UnitTestCase {
 
 		preg_match_all( '/<input\s+type="checkbox"\s+name="remove_noreferrer\[where_should_the_plugin_work\]\[\]"[^>]*>/', $content, $matches );
 
-		$this->assertCount( 6, $matches[0] );
+		$this->assertCount( 7, $matches[0] );
 	}
 
 	/**
@@ -474,7 +474,7 @@ class Options_Page_Test extends \WP_UnitTestCase {
 	public function test_render_support_tab() {
 		$content = $this->options_page->render( $this->options, 'support' );
 
-		$found = preg_match( '/alexander@kadyrov.dev/', $content );
+		$found = preg_match( '/hi@alexkadyrov.com/', $content );
 
 		$this->assertEquals( 1, $found );
 	}
@@ -534,4 +534,3 @@ class Options_Page_Test extends \WP_UnitTestCase {
 		return preg_match( $regex, $content );
 	}
 }
-

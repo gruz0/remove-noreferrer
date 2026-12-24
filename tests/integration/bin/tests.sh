@@ -7,6 +7,7 @@ TESTS="${BIN}/../tests"
 $TESTS/test-without-options.sh
 $TESTS/test-widget-text.sh
 $TESTS/test-widget-custom-html.sh
+$TESTS/test-widget-block.sh
 $TESTS/test-homepage.sh
 $TESTS/test-post.sh
 $TESTS/test-post-comment.sh

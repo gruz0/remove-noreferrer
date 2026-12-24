@@ -1,12 +1,14 @@
+<?xml version="1.0"?>
 <phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
 	bootstrap="./bootstrap.php"
 	backupGlobals="false"
+	convertDeprecationsToExceptions="true"
 	convertErrorsToExceptions="true"
 	convertNoticesToExceptions="true"
 	convertWarningsToExceptions="true"
 	beStrictAboutTestsThatDoNotTestAnything="false"
-	beStrictAboutCoversAnnotation="true"
-	forceCoversAnnotation="true"
 	executionOrder="random"
 	>
 	<testsuites>
@@ -14,28 +16,20 @@
 			<directory suffix="-test.php">./tests/</directory>
 		</testsuite>
 	</testsuites>
-	<filter>
-		<whitelist addUncoveredFilesFromWhitelist="true">
-			<directory suffix=".php">../../</directory>
-			<exclude>
-				<directory suffix="index.php">../../</directory>
-				<directory>../../assets</directory>
-				<directory>../../build</directory>
-				<directory>../../inc</directory>
-				<directory>../../phpcs</directory>
-				<directory>../../rulesets</directory>
-				<directory>../../svn</directory>
-				<directory>../../tests</directory>
-				<directory>../../vendor</directory>
-			</exclude>
-		</whitelist>
-	</filter>
-	<logging>
-		<log
-			type="coverage-html"
-			target="../../build/coverage"
-			lowUpperBound="50"
-			highLowerBound="90"
-		/>
-	</logging>
+	<coverage processUncoveredFiles="true">
+		<include>
+			<directory suffix=".php">../../admin</directory>
+			<directory suffix=".php">../../base</directory>
+			<directory suffix=".php">../../core</directory>
+			<directory suffix=".php">../../frontend</directory>
+			<file>../../class-plugin.php</file>
+			<file>../../remove-noreferrer.php</file>
+		</include>
+		<exclude>
+			<directory suffix="index.php">../../</directory>
+		</exclude>
+		<report>
+			<html outputDirectory="../../build/coverage" lowUpperBound="50" highLowerBound="90"/>
+		</report>
+	</coverage>
 </phpunit>

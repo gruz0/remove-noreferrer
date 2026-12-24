@@ -77,6 +77,8 @@ class Options_Migrator {
 			$new_options = $this->migrate_to_2_0_0( $new_options );
 		}
 
+		$new_options[ GRN_PLUGIN_VERSION_KEY ] = $new_version;
+
 		$this->update_options( $this->remove_extra_keys( $new_options ) );
 
 		do_action( 'remove_noreferrer_options_migrated' );
@@ -142,7 +144,7 @@ class Options_Migrator {
 	 * @return mixed
 	 */
 	private function get_current_version( $new_options ) {
-		return empty( $new_options[ GRN_PLUGIN_VERSION_KEY ] ) ? null : $new_options[ GRN_PLUGIN_VERSION_KEY ];
+		return empty( $new_options[ GRN_PLUGIN_VERSION_KEY ] ) ? '0' : $new_options[ GRN_PLUGIN_VERSION_KEY ];
 	}
 
 	/**
@@ -256,4 +258,3 @@ class Options_Migrator {
 		return $options;
 	}
 }
-

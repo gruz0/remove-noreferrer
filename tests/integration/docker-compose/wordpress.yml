@@ -1,11 +1,7 @@
-version: '3'
-
 services:
   wordpress:
-    image: wordpress:5.4
+    image: wordpress:${WP_VERSION}
     depends_on:
-      - database
-    links:
       - database
     ports:
       - "8000:80"
@@ -16,4 +12,6 @@ services:
     restart: always
     environment:
       WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress

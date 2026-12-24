@@ -1,4 +1,3 @@
-version: '3'
 services:
   db:
     image: mariadb:10
@@ -14,8 +13,6 @@ services:
   wordpress:
     image: wordpress:latest
     depends_on:
-      - db
-    links:
       - db
     ports:
       - "8000:80"
@@ -33,4 +30,6 @@ services:
     restart: always
     environment:
       WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress

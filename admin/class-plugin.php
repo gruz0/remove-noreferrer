@@ -148,7 +148,7 @@ class Plugin extends \Remove_Noreferrer\Base\Plugin {
 			wp_die( 'Nonce must be set' );
 		}
 
-		if ( ! $this->adapter->wp_verify_nonce( $_POST[ self::GRN_NONCE_VALUE ], self::GRN_NONCE_ACTION ) ) {
+		if ( ! $this->adapter->wp_verify_nonce( sanitize_key( wp_unslash( $_POST[ self::GRN_NONCE_VALUE ] ) ), self::GRN_NONCE_ACTION ) ) {
 			wp_die( 'Invalid nonce' );
 		}
 
@@ -157,7 +157,7 @@ class Plugin extends \Remove_Noreferrer\Base\Plugin {
 		}
 
 		$options     = $this->options->get_options();
-		$new_options = array_merge( $options, $this->validate_options( $_POST['remove_noreferrer'] ) );
+		$new_options = array_merge( $options, $this->validate_options( wp_unslash( $_POST['remove_noreferrer'] ) ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		$this->options->update_options( $new_options );
@@ -223,8 +223,7 @@ class Plugin extends \Remove_Noreferrer\Base\Plugin {
 	 */
 	private function get_current_tab() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		return ( ! empty( $_GET['tab'] ) ) ? $_GET['tab'] : 'general';
+		return ( ! empty( $_GET['tab'] ) ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	}
 }
-

@@ -143,12 +143,17 @@ class Plugin extends \Remove_Noreferrer\Base\Plugin {
 	 * @since 2.0.0
 	 * @access public
 	 *
-	 * @param array      $instance The current widget instance's settings.
-	 * @param \WP_Widget $widget_class The current widget instance.
-	 * @param array      $args An array of default widget arguments.
+	 * @param array|false $instance The current widget instance's settings, or false if the widget is hidden.
+	 * @param \WP_Widget  $widget_class The current widget instance.
+	 * @param array       $args An array of default widget arguments.
 	 * @return mixed
 	 */
 	public function remove_noreferrer_from_widgets( $instance, \WP_Widget $widget_class, $args ) {
+		// Another plugin has already hidden or printed this widget.
+		if ( false === $instance ) {
+			return $instance;
+		}
+
 		$options = $this->where_should_the_plugin_work();
 
 		if ( empty( $options ) ) {
@@ -301,6 +306,7 @@ class Plugin extends \Remove_Noreferrer\Base\Plugin {
 		return array(
 			'WP_Widget_Text'        => 'text_widget',
 			'WP_Widget_Custom_HTML' => 'custom_html_widget',
+			'WP_Widget_Block'       => 'block_widget',
 		);
 	}
 
@@ -317,4 +323,3 @@ class Plugin extends \Remove_Noreferrer\Base\Plugin {
 		return $this->links_processor->call( $content );
 	}
 }
-

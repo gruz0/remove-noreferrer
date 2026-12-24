@@ -1,6 +1,6 @@
 <h1 align="center">Welcome to remove-noreferrer 👋</h1>
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.0.0-blue.svg?cacheSeconds=2592000" />
+  <img alt="Version" src="https://img.shields.io/badge/version-2.1.0-blue.svg?cacheSeconds=2592000" />
   <a href="https://github.com/gruz0/remove-noreferrer" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
@@ -15,9 +15,9 @@
 
 ## Author
 
-👤 **Alexander Kadyrov**
+👤 **Alex Kadyrov**
 
-* Website: https://kadyrov.dev/
+* Website: https://alexkadyrov.com
 * GitHub: [@gruz0](https://github.com/gruz0)
 * LinkedIn: [@alexanderkadyrov](https://linkedin.com/in/alexanderkadyrov)
 
@@ -29,13 +29,11 @@ Contributions, issues and feature requests are welcome!<br />Feel free to check 
 
 Give a ⭐️ if this project helped you!
 
-<a href="https://www.patreon.com/kadyrov">
-  <img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" width="160">
-</a>
+You can also [buy me a coffee](https://buymeacoffee.com/gruz0).
 
 ## 📝 License
 
-Copyright © 2018-2021 [Alexander Kadyrov](https://github.com/gruz0).<br />
+Copyright © 2018-2026 [Alex Kadyrov](https://github.com/gruz0).<br />
 This project is [GPLv2](http://www.gnu.org/licenses/gpl-2.0.txt) licensed.
 
 ***

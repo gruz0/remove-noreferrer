@@ -13,7 +13,7 @@ if ! $PLUGIN_IS_INSTALLED; then
 	exit 1
 fi
 
-if ! curl -XGET $WP_HOST --silent | grep widget_custom_html_link | grep noreferrer > /dev/null; then
+if ! curl -XGET $WP_HOST --silent | grep -oE '<a [^>]*>widget_custom_html_link' | grep noreferrer > /dev/null; then
 	echo -e "${BANNER}: ${red}Noreferrer must be exist${NC}"
 	exit 1
 fi
@@ -25,9 +25,9 @@ if ! $PLUGIN_IS_ACTIVE; then
 	exit 1
 fi
 
-docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"where_should_the_plugin_work":["custom_html_widget"]}' --format=json --allow-root > /dev/null
+docker compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"where_should_the_plugin_work":["custom_html_widget"]}' --format=json --allow-root > /dev/null
 
-if curl -XGET $WP_HOST --silent | grep widget_custom_html_link | grep noreferrer > /dev/null; then
+if curl -XGET $WP_HOST --silent | grep -oE '<a [^>]*>widget_custom_html_link' | grep noreferrer > /dev/null; then
 	echo -e "${BANNER}: ${red}Noreferrer must not be exist${NC}"
 	exit 1
 fi

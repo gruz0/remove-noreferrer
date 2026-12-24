@@ -23,15 +23,15 @@ help:
 	@echo '  make clean'
 
 dockerize: stop
-	docker-compose up --build -d
-	docker-compose exec wordpress /docker/install-wp-cli.sh
-	docker-compose exec wordpress /docker/activate-debug.sh
-	docker-compose exec wordpress /docker/touch-debug-log.sh
-	docker-compose exec wordpress /docker/fix-permissions.sh
-	docker-compose logs -f
+	docker compose up --build -d
+	docker compose exec wordpress /docker/install-wp-cli.sh
+	docker compose exec wordpress /docker/activate-debug.sh
+	docker compose exec wordpress /docker/touch-debug-log.sh
+	docker compose exec wordpress /docker/fix-permissions.sh
+	docker compose logs -f
 
 shell:
-	docker-compose exec wordpress bash
+	docker compose exec wordpress bash
 
 setup:
 	bin/setup.sh
@@ -71,12 +71,12 @@ wait_for_database:
 	tests/bin/wait_for_database.sh
 
 fix_permissions:
-	docker-compose exec wordpress /docker/fix-permissions.sh
+	docker compose exec wordpress /docker/fix-permissions.sh
 
 stop:
-	docker-compose down
+	docker compose down
 
 clean: stop
-	docker-compose down
-	docker-compose rm -f
+	docker compose down
+	docker compose rm -f
 	rm -rf .data

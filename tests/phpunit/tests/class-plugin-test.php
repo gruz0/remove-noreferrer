@@ -51,7 +51,7 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->stubbed_options = $this
@@ -72,7 +72,7 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function tearDown() {
+	public function tearDown(): void {
 		parent::tearDown();
 
 		unset( $GLOBALS['screen'] );
@@ -240,4 +240,3 @@ class Plugin_Test extends \WP_UnitTestCase {
 		$this->assertEquals( 0, did_action( 'remove_noreferrer_options_migrated' ) );
 	}
 }
-
