@@ -41,11 +41,15 @@ This plugin is an open source project and we would love you to help us make it b
 1. Visit the plugins page within your dashboard and select "Add New"
 2. Search for "remove noreferrer"
 3. Activate plugin from your Plugins page
+4. Open Settings > Remove Noreferrer and choose where the plugin should work
 
 ### Install Remove Noreferrer manually
 
 1. Upload the "remove-noreferrer" folder to the <code>/wp-content/plugins/</code> directory
 2. Activate the plugin through the "Plugins" menu in WordPress
+3. Open Settings > Remove Noreferrer and choose where the plugin should work
+
+**The plugin changes nothing until you choose at least one option in its settings.**
 
 == Screenshots ==
 1. Before installation
