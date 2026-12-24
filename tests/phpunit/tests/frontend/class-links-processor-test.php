@@ -30,7 +30,7 @@ class Links_Processor_Test extends \PHPUnit\Framework\TestCase {
 	 *
 	 * @return void
 	 */
-	protected function setUp() {
+	protected function setUp(): void {
 		parent::setUp();
 
 		$this->processor = new Links_Processor();
@@ -40,10 +40,7 @@ class Links_Processor_Test extends \PHPUnit\Framework\TestCase {
 	 * @dataProvider data_call
 	 *
 	 * @covers ::call
-	 * @covers ::are_links_found
-	 * @covers ::is_noreferrer_found
-	 * @covers ::remove_noreferrer
-	 * @covers ::remove_extra_spaces
+	 * @covers ::is_not_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -57,6 +54,24 @@ class Links_Processor_Test extends \PHPUnit\Framework\TestCase {
 		$result = $this->processor->call( $input );
 
 		$this->assertSame( $expected, $result );
+	}
+
+	/**
+	 * Before 2.1.0 a post like this one came back empty
+	 *
+	 * @covers ::call
+	 *
+	 * @since 2.1.0
+	 * @access public
+	 *
+	 * @return void
+	 */
+	public function test_call_does_not_lose_very_long_content() {
+		$text = str_repeat( '<p>' . str_repeat( 'word ', 60 ) . '<a href="#">test</a></p>', 4000 );
+
+		$result = $this->processor->call( $text . '<a rel="noopener noreferrer">test</a>' );
+
+		$this->assertSame( $text . '<a rel="noopener">test</a>', $result );
 	}
 
 	/**
@@ -84,7 +99,7 @@ class Links_Processor_Test extends \PHPUnit\Framework\TestCase {
 			),
 			'rel values inside single quotes' => array(
 				'<a class="test"   rel=\'nofollow noreferrer\' name="test">test</a>',
-				'<a class="test"   rel=\'nofollow\' name="test">test</a>',
+				'<a class="test"   rel="nofollow" name="test">test</a>',
 			),
 			'link has attributes before rel' => array(
 				'<a class="test"   rel="nofollow noreferrer">test</a>',
@@ -105,6 +120,46 @@ class Links_Processor_Test extends \PHPUnit\Framework\TestCase {
 			'rel="nofollow" exists outside the link' => array(
 				'<a rel="nofollow noreferrer">rel="noreferrer"</a>',
 				'<a rel="nofollow">rel="noreferrer"</a>',
+			),
+			'rel is removed when it becomes empty' => array(
+				'<a href="#" rel="noreferrer">test</a>',
+				'<a href="#" >test</a>',
+			),
+			'rel without quotes' => array(
+				'<a href="#" rel=noreferrer>test</a>',
+				'<a href="#" >test</a>',
+			),
+			'uppercase tag, attribute and value' => array(
+				'<A HREF="#" REL="NoReferrer nofollow">test</A>',
+				'<A HREF="#" rel="nofollow">test</A>',
+			),
+			'line breaks between attributes' => array(
+				"<a\nhref=\"#\"\nrel=\"noopener noreferrer\">test</a>",
+				"<a\nhref=\"#\"\nrel=\"noopener\">test</a>",
+			),
+			'spaces around the equals sign' => array(
+				'<a rel = "noopener noreferrer">test</a>',
+				'<a rel="noopener">test</a>',
+			),
+			'data-rel before rel' => array(
+				'<a data-rel="noreferrer" rel="noopener noreferrer">test</a>',
+				'<a data-rel="noreferrer" rel="noopener">test</a>',
+			),
+			'text after a link is not changed' => array(
+				'<a href="#">test</a> Use rel="noreferrer" here. <a href="#">test</a>',
+				'<a href="#">test</a> Use rel="noreferrer" here. <a href="#">test</a>',
+			),
+			'longer word that contains noreferrer is not changed' => array(
+				'<a rel="noreferrer-custom">test</a>',
+				'<a rel="noreferrer-custom">test</a>',
+			),
+			'link without a closing tag' => array(
+				'<a rel="noopener noreferrer">test',
+				'<a rel="noopener">test',
+			),
+			'null is returned as is' => array(
+				null,
+				null,
 			),
 		);
 		// phpcs:enable WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned

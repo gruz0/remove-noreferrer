@@ -39,7 +39,7 @@ class Options_Migrator_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->stubbed_options = $this
@@ -174,7 +174,6 @@ class Options_Migrator_Test extends \WP_UnitTestCase {
 		$this->options_migrator->call( GRN_VERSION );
 
 		$this->assertEquals( 0, did_action( 'remove_noreferrer_options_migrated' ) );
-
 	}
 
 	/**
@@ -475,7 +474,37 @@ class Options_Migrator_Test extends \WP_UnitTestCase {
 		$new_options = get_option( GRN_OPTION_KEY );
 
 		// NOTE: This test must be updated every time on releasing a new version of the plugin.
-		$this->assertEquals( '2.0.0', $new_options[ GRN_PLUGIN_VERSION_KEY ] );
+		$this->assertEquals( '2.1.0', $new_options[ GRN_PLUGIN_VERSION_KEY ] );
+	}
+
+	/**
+	 * @coversNothing
+	 *
+	 * @since 2.1.0
+	 * @access public
+	 *
+	 * @return void
+	 */
+	public function test_call_keeps_settings_and_updates_version_from_2_0_0() {
+		add_option(
+			GRN_OPTION_KEY,
+			array(
+				GRN_PLUGIN_VERSION_KEY               => '2.0.0',
+				GRN_WHERE_SHOULD_THE_PLUGIN_WORK_KEY => array( 'post', 'comments' ),
+				GRN_REMOVE_SETTINGS_ON_UNINSTALL_KEY => '1',
+			)
+		);
+
+		$options_migrator = new Options_Migrator( new \Remove_Noreferrer\Core\Options() );
+		$options_migrator->call( GRN_VERSION );
+
+		$this->assertSame(
+			array(
+				GRN_PLUGIN_VERSION_KEY               => GRN_VERSION,
+				GRN_WHERE_SHOULD_THE_PLUGIN_WORK_KEY => array( 'post', 'comments' ),
+				GRN_REMOVE_SETTINGS_ON_UNINSTALL_KEY => '1',
+			),
+			get_option( GRN_OPTION_KEY )
+		);
 	}
 }
-

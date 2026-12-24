@@ -25,7 +25,7 @@ class Plugin_Test extends \PHPUnit\Framework\TestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->plugin = new Demo_Plugin();

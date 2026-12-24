@@ -30,7 +30,7 @@ class Options_Validator_Test extends \PHPUnit\Framework\TestCase {
 	 *
 	 * @return void
 	 */
-	protected function setUp() {
+	protected function setUp(): void {
 		parent::setUp();
 
 		$this->validator = new Options_Validator();
@@ -121,10 +121,12 @@ class Options_Validator_Test extends \PHPUnit\Framework\TestCase {
 						'comments',
 						'text_widget',
 						'custom_html_widget',
+						'block_widget',
 					),
 				),
 				array(
 					GRN_WHERE_SHOULD_THE_PLUGIN_WORK_KEY => array(
+						'block_widget',
 						'comments',
 						'custom_html_widget',
 						'page',
@@ -236,4 +238,3 @@ class Options_Validator_Test extends \PHPUnit\Framework\TestCase {
 		// phpcs:enable WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned
 	}
 }
-

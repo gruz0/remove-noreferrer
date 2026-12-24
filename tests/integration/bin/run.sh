@@ -21,4 +21,4 @@ $BIN/start-wordpress.sh
 $BIN/prepare-docker.sh
 $BIN/tests.sh
 
-docker-compose $COMPOSER_ARGS down > /dev/null
+docker compose $COMPOSER_ARGS down > /dev/null

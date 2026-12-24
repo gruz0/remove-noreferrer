@@ -2,7 +2,7 @@
 
 ## Requirements
 
-* PHP 7.1 or higher with install xdebug
+* PHP 7.4 or higher, with xdebug for the coverage report
 * Subversion client on your operating system
 * Composer
 
@@ -72,7 +72,7 @@ By default it uses `latest` WordPress version. If you want to run tests on
 specific WordPress version, then pass it as an environment variable:
 
 ```sh
-make install_wordpress_dev WP_VERSION=5.3
+make install_wordpress_dev WP_VERSION=6.2
 ```
 
 **Run PHPUnit:**
@@ -97,7 +97,7 @@ make shutdown_test_database
 
 You can find integration tests in `./tests/integration/tests`.
 
-Run e2e tests on all versions specified in `./tests/integration/docker-compose`:
+Run e2e tests on all versions listed in `./tests/integration/bin/all.sh`:
 
 ```sh
 make e2e
@@ -106,7 +106,7 @@ make e2e
 Run e2e tests on specific WordPress version:
 
 ```sh
-make e2e_single WP_VERSION=5.3
+make e2e_single WP_VERSION=6.2
 ```
 
 ## Implementing a new feature or fixing a bug

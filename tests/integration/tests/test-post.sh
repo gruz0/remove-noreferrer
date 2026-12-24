@@ -6,7 +6,7 @@ export NC='\033[0m'
 
 BANNER="[${WP_VERSION}][Post]"
 
-POST_ID=$(docker-compose $COMPOSER_ARGS exec $TTY wordpress wp post list --allow-root --post_type='post' --format=ids)
+POST_ID=$(docker compose $COMPOSER_ARGS exec $TTY wordpress wp post list --allow-root --post_type='post' --format=ids)
 
 URL="$WP_HOST/?p=$POST_ID"
 
@@ -29,7 +29,7 @@ if ! $PLUGIN_IS_ACTIVE; then
 	exit 1
 fi
 
-docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"where_should_the_plugin_work":["post"]}' --format=json --allow-root > /dev/null
+docker compose $COMPOSER_ARGS exec $TTY wordpress wp option update remove_noreferrer '{"where_should_the_plugin_work":["post"]}' --format=json --allow-root > /dev/null
 
 if curl -XGET $URL --silent | grep post_link | grep noreferrer > /dev/null; then
 	echo -e "${BANNER}:               ${red}Noreferrer must not be exist${NC}"

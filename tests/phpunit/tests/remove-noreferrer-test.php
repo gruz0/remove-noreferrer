@@ -20,7 +20,7 @@ class Remove_Noreferrer_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function tearDown() {
+	public function tearDown(): void {
 		parent::tearDown();
 
 		unset( $GLOBALS['screen'] );
@@ -36,7 +36,7 @@ class Remove_Noreferrer_Test extends \WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_has_grn_version_constant() {
-		$this->assertSame( '2.0.0', GRN_VERSION );
+		$this->assertSame( '2.1.0', GRN_VERSION );
 	}
 
 	/**
@@ -75,4 +75,3 @@ class Remove_Noreferrer_Test extends \WP_UnitTestCase {
 		$this->assertSame( 'where_should_the_plugin_work', GRN_WHERE_SHOULD_THE_PLUGIN_WORK_KEY );
 	}
 }
-

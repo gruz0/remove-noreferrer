@@ -2,56 +2,56 @@ name: Tests
 
 on:
   pull_request:
-    branches:
-      - "*"
   push:
     branches:
-      - "*"
+      - master
+
+permissions:
+  contents: read
 
 jobs:
   phpunit:
-    name: Tests
+    name: PHP ${{ matrix.php }}, WordPress ${{ matrix.wp_version }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        php: ['5.6', '7.0', '7.1', '7.2', '7.3', '7.4']
-        wp_version: ['5.1', '5.2', '5.3', '5.4', '5.5', '5.6', 'latest']
-        exclude:
-          # Because WP 5.1-5.2 does not work on PHP 7.4
+        include:
           - php: '7.4'
-            wp_version: '5.1'
+            wp_version: '6.2'
           - php: '7.4'
-            wp_version: '5.2'
+            wp_version: 'latest'
+          - php: '8.3'
+            wp_version: 'latest'
+          - php: '8.6'
+            wp_version: 'latest'
     steps:
-    - name: Stop the GitHub Actions MySQL instance.
-      run: sudo service mysql stop
-    - name: Checkout
-      uses: actions/checkout@v2
-    - name: Setup PHP
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: ${{ matrix.php }}
-        extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, mysql, mysqli, pdo_mysql, bcmath, soap, intl, gd, exif, iconv, imagick
-        coverage: xdebug
-    - name: Install linters
-      run: make setup
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, mbstring, mysqli
+          coverage: none
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y subversion
+          composer install --no-progress
 
-    # Prepare
-    - name: Dockerize database
-      run: make dockerize_test_database
-    - name: Wait for database
-      run: make wait_for_database
-    - name: Install WordPress
-      run: make install_wordpress_dev WP_VERSION=${{ matrix.wp_version }}
+      # Prepare
+      - name: Dockerize database
+        run: make dockerize_test_database
+      - name: Wait for database
+        run: make wait_for_database
+      - name: Install WordPress
+        run: make install_wordpress_dev WP_VERSION=${{ matrix.wp_version }}
 
-    # Tests
-    - name: Lint
-      run: make lint
-    - name: PHPUnit
-      run: make test
-    - name: Test ZIP
-      run: make zip
-
-    # Cleanup
-    - name: Shutdown database
-      run: make shutdown_test_database
+      # Tests
+      - name: Lint
+        run: make lint
+      - name: PHPUnit
+        run: make test
+      - name: Test ZIP
+        run: make zip

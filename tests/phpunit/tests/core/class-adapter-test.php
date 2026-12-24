@@ -33,7 +33,7 @@ class Adapter_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->adapter = new Adapter();
@@ -47,7 +47,7 @@ class Adapter_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function tearDown() {
+	public function tearDown(): void {
 		parent::tearDown();
 
 		unset( $GLOBALS['screen'] );
@@ -138,4 +138,3 @@ class Adapter_Test extends \WP_UnitTestCase {
 		$this->assertFalse( $this->adapter->is_page() );
 	}
 }
-

@@ -20,8 +20,13 @@ if ! $PLUGIN_IS_ACTIVE; then
 	exit 1
 fi
 
+# WP-CLI runs `wp plugin` commands as an admin request, and that creates the options. Start without them.
+$DELETE_OPTIONS > /dev/null
+
 # This step checks that the new version of the plugin does not run \Remove_Noreferrer\Admin\Options_Migrator on frontend
-if docker-compose $COMPOSER_ARGS exec $TTY wordpress wp option get remove_noreferrer --format=json --allow-root > /dev/null; then
+curl "$WP_HOST" --silent > /dev/null
+
+if docker compose $COMPOSER_ARGS exec $TTY wordpress wp option get remove_noreferrer --format=json --allow-root > /dev/null; then
 	echo -e "${BANNER}: ${red}Options must not be created${NC}"
 	exit 1
 fi
@@ -31,7 +36,6 @@ echo -e "${BANNER}: ${green}Passed${NC}"
 #
 # CLEANUP
 #
-$DELETE_OPTIONS > /dev/null
 $DEACTIVATE_PLUGIN > /dev/null
 $UNINSTALL_PLUGIN > /dev/null
 

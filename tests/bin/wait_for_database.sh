@@ -3,13 +3,7 @@ set -euo pipefail
 
 echo "Waiting for database..."
 
-while ! nc -z 127.0.0.1 3307; do
-	echo "Database is not started yet..."
-	sleep 1
-done
-
-while ! mysqladmin ping --host=127.0.0.1 --port=3307 --user=wordpress -ppassword; do
-	echo "Database is not ready to accept connection yet..."
+until docker compose -f ./tests/docker-compose.yml exec -T db mysqladmin ping --host=127.0.0.1 --user=wordpress --password=wordpress --silent; do
 	sleep 1
 done
 

@@ -50,6 +50,14 @@ wp widget add custom_html sidebar-1 2 \
   --quiet
 
 #
+# Create a Block widget
+#
+wp widget add block sidebar-1 3 \
+  --allow-root \
+  --content='<!-- wp:paragraph --><p><a href="https://domain.tld/" target="_blank" rel="noopener noreferrer">widget_block_link</a></p><!-- /wp:paragraph -->' \
+  --quiet
+
+#
 # Delete all posts and pages
 #
 if [ "$(wp post list --allow-root --format=ids)" != "" ]; then

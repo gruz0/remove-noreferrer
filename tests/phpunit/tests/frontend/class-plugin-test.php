@@ -56,7 +56,7 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		set_current_screen( 'front' );
@@ -75,7 +75,7 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function tearDown() {
+	public function tearDown(): void {
 		parent::tearDown();
 
 		unset( $GLOBALS['screen'] );
@@ -237,10 +237,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::remove_noreferrer
 	 * @covers ::add_hooks
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -268,10 +264,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::remove_noreferrer
 	 * @covers ::add_hooks
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -300,10 +292,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::remove_noreferrer
 	 * @covers ::add_hooks
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -390,10 +378,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::remove_noreferrer
 	 * @covers ::add_hooks
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -518,10 +502,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::add_hooks
 	 * @covers ::supported_widgets_map
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -554,10 +534,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::add_hooks
 	 * @covers ::supported_widgets_map
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -590,10 +566,6 @@ class Plugin_Test extends \WP_UnitTestCase {
 	 * @covers ::add_hooks
 	 * @covers ::supported_widgets_map
 	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::call
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::are_links_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::is_noreferrer_found
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_extra_spaces
-	 * @covers \Remove_Noreferrer\Frontend\Links_Processor::remove_noreferrer
 	 *
 	 * @since 2.0.0
 	 * @access public
@@ -617,6 +589,48 @@ class Plugin_Test extends \WP_UnitTestCase {
 		$result = trim( ob_get_clean() );
 
 		$this->assertEquals( '<div class="textwidget custom-html-widget">' . self::EXPECTED . '</div>', $result );
+	}
+
+	/**
+	 * @coversNothing
+	 *
+	 * @since 2.1.0
+	 * @access public
+	 *
+	 * @return void
+	 */
+	public function test_remove_noreferrer_from_widgets_removes_noreferrer_from_block_widget() {
+		$this->stub_get_option_key_with( GRN_WHERE_SHOULD_THE_PLUGIN_WORK_KEY, array( 'block_widget' ) );
+
+		$instance = array( 'content' => '<!-- wp:paragraph --><p>' . self::CONTENT . '</p><!-- /wp:paragraph -->' );
+
+		ob_start();
+
+		$this->plugin->remove_noreferrer_from_widgets( $instance, new \WP_Widget_Block(), $this->get_widget_default_args() );
+
+		$result = ob_get_clean();
+
+		$this->assertStringContainsString( self::EXPECTED, $result );
+		$this->assertStringNotContainsString( 'noreferrer', $result );
+	}
+
+	/**
+	 * @coversNothing
+	 *
+	 * @since 2.1.0
+	 * @access public
+	 *
+	 * @return void
+	 */
+	public function test_remove_noreferrer_from_widgets_keeps_hidden_widget_hidden() {
+		$this->stub_get_option_key_with( GRN_WHERE_SHOULD_THE_PLUGIN_WORK_KEY, array( 'text_widget' ) );
+
+		ob_start();
+
+		$result = $this->plugin->remove_noreferrer_from_widgets( false, new \WP_Widget_Text(), $this->get_widget_default_args() );
+
+		$this->assertSame( '', ob_get_clean() );
+		$this->assertFalse( $result );
 	}
 
 	/**
@@ -671,4 +685,3 @@ class Plugin_Test extends \WP_UnitTestCase {
 		);
 	}
 }
-

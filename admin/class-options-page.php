@@ -95,7 +95,7 @@ class Options_Page {
 			$format = '<a class="nav-tab%s" href="%s">%s</a>';
 
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo sprintf( $format, esc_attr( $class ), esc_url( $url ), esc_html( $name ) );
+			printf( $format, esc_attr( $class ), esc_url( $url ), esc_html( $name ) );
 			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
@@ -168,6 +168,12 @@ class Options_Page {
 									$options,
 									'custom_html_widget',
 									__( 'Custom HTML' )
+								);
+
+								$this->render_checkbox_where_should_the_plugin_work(
+									$options,
+									'block_widget',
+									__( 'Block' )
 								);
 							?>
 						</fieldset>
@@ -247,7 +253,7 @@ class Options_Page {
 
 		<p><a href="https://wordpress.org/support/plugin/remove-noreferrer/reviews/#new-post" target="_blank" rel="noreferrer nofollow" class="button button-primary">Rate the plugin! 😍</a></p>
 
-		<p>If you want a new feature will be implemented in this plugin, you can open a <a href="https://github.com/gruz0/remove-noreferrer/issues/new" target="_blank" rel="noreferrer noopener">GitHub Issue</a>.<br />If you don't have a GitHub Account you can send me email to <a href="mailto:alexander@kadyrov.dev" target="_blank">alexander@kadyrov.dev</a>.</p>
+		<p>If you want a new feature will be implemented in this plugin, you can open a <a href="https://github.com/gruz0/remove-noreferrer/issues/new" target="_blank" rel="noreferrer noopener">GitHub Issue</a>.<br />If you don't have a GitHub Account you can send me email to <a href="mailto:hi@alexkadyrov.com" target="_blank">hi@alexkadyrov.com</a>.</p>
 
 		<p>You can find more detailed information about the plugin on <a href="https://wordpress.org/plugins/remove-noreferrer/" target="_blank" rel="noreferrer nofollow">WordPress website</a>.</p>
 		<?php
@@ -260,13 +266,9 @@ class Options_Page {
 	 * @access private
 	 */
 	private function render_buy_me_a_coffee() {
-		// phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
 		?>
-		<p>
-			<style>.bmc-button img{height: 34px !important;width: 35px !important;margin-bottom: 1px !important;box-shadow: none !important;border: none !important;vertical-align: middle !important;}.bmc-button{padding: 7px 10px 7px 10px !important;line-height: 35px !important;height:51px !important;min-width:217px !important;text-decoration: none !important;display:inline-flex !important;color:#ffffff !important;background-color:#FF813F !important;border-radius: 5px !important;border: 1px solid transparent !important;padding: 7px 10px 7px 10px !important;font-size: 28px !important;letter-spacing:0.6px !important;box-shadow: 0px 1px 2px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 1px 2px 2px rgba(190, 190, 190, 0.5) !important;margin: 0 auto !important;font-family:'Cookie', cursive !important;-webkit-box-sizing: border-box !important;box-sizing: border-box !important;-o-transition: 0.3s all linear !important;-webkit-transition: 0.3s all linear !important;-moz-transition: 0.3s all linear !important;-ms-transition: 0.3s all linear !important;transition: 0.3s all linear !important;}.bmc-button:hover, .bmc-button:active, .bmc-button:focus {-webkit-box-shadow: 0px 1px 2px 2px rgba(190, 190, 190, 0.5) !important;text-decoration: none !important;box-shadow: 0px 1px 2px 2px rgba(190, 190, 190, 0.5) !important;opacity: 0.85 !important;color:#ffffff !important;}</style><link href="https://fonts.googleapis.com/css?family=Cookie" rel="stylesheet"><a class="bmc-button" target="_blank" href="https://www.buymeacoffee.com/gruz0"><img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee"><span style="margin-left:15px;font-size:28px !important;">Buy me a coffee</span></a>
-		</p>
+		<p><a class="button" href="https://www.buymeacoffee.com/gruz0" target="_blank" rel="noopener"><?php esc_html_e( 'Buy me a coffee', 'remove-noreferrer' ); ?></a></p>
 		<?php
-		// phpcs:enable WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
 	}
 
 	/**
