@@ -42,7 +42,7 @@ You may have such links even if you never added them. WordPress put `noreferrer`
 | Comments | Links in comments |
 | Text, Custom HTML, Block | Widgets of these types |
 
-It doesn't cover category and tag pages, [navigation menus](https://github.com/gruz0/remove-noreferrer/issues/25), or links that your theme adds outside the content.
+It doesn't cover category and tag pages, navigation menus, or links that your theme adds outside the content.
 
 ## Questions
 
@@ -68,8 +68,6 @@ Something is broken, or a feature is missing? [Open an issue](https://github.com
 
 These ideas are open, and pull requests are welcome:
 
-- [Clean links in navigation menus](https://github.com/gruz0/remove-noreferrer/issues/25)
-- [Remove `noreferrer` when a post is saved](https://github.com/gruz0/remove-noreferrer/issues/4)
 - [Open the settings after activation](https://github.com/gruz0/remove-noreferrer/issues/51)
 - [Test the plugin on multisite](https://github.com/gruz0/remove-noreferrer/issues/54)
 
